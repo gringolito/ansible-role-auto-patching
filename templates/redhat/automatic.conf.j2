@@ -1,0 +1,41 @@
+; {{ ansible_managed }}
+; Managed by the auto_patching Ansible role. Do not edit by hand.
+
+[commands]
+upgrade_type = {{ (patch_update_scope == 'security') | ternary('security', 'default') }}
+; Splay is handled by the systemd timer's RandomizedDelaySec — do not
+; stack with dnf-automatic's in-script sleep.
+random_sleep = 0
+network_online_timeout = 60
+download_updates = yes
+apply_updates = yes
+reboot = {{ patch_auto_reboot | ternary('when-needed', 'never') }}
+reboot_command = "shutdown -r +5 'Rebooting after applying package updates'"
+
+[emitters]
+emit_via = stdio{% if patch_notify_email | length > 0 %},email{% endif %}
+
+system_name = {{ ansible_facts['fqdn'] | default(ansible_facts['hostname']) | default('localhost') }}
+
+[email]
+{% if patch_notify_email | length > 0 %}
+email_from = root@{{ ansible_facts['fqdn'] | default(ansible_facts['hostname']) | default('localhost') }}
+email_to = {{ patch_notify_email }}
+email_host = localhost
+{% else %}
+email_from = root
+email_to = root
+email_host = localhost
+{% endif %}
+
+[command]
+
+[command_email]
+email_from = root
+email_to = root
+
+[base]
+debuglevel = 1
+{% if patch_blacklist_packages | length > 0 %}
+exclude = {{ patch_blacklist_packages | join(' ') }}
+{% endif %}

@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: MIT-0
+galaxy_info:
+  role_name: auto_patching
+  namespace: gringolito
+  author: Filipe Utzig
+  description: Configure unattended OS security patching on Debian and RHEL family Linux hosts.
+  license: MIT
+  min_ansible_version: "2.14"
+
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+        - trixie
+    - name: Ubuntu
+      versions:
+        - noble
+        - resolute
+    - name: EL
+      versions:
+        - "8"
+        - "9"
+        - "10"
+
+  galaxy_tags:
+    - system
+    - patching
+    - security
+    - updates
+    - unattended
+    - dnf
+
+dependencies: []

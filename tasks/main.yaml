@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: MIT-0
+---
+# tasks file for auto_patching
+
+- name: Gather minimal facts needed for OS dispatch
+  ansible.builtin.setup:
+    gather_subset:
+      - "!all"
+      - "!min"
+      - distribution
+      - os_family
+  when: ansible_facts['os_family'] is not defined
+  tags: [auto_patching, always]
+
+- name: Assert supported OS family
+  ansible.builtin.assert:
+    that:
+      - ansible_facts['os_family'] in ['Debian', 'RedHat']
+    fail_msg: >-
+      auto_patching does not support os_family={{ ansible_facts['os_family'] | default('unknown') }}.
+      Supported families: Debian, RedHat.
+  tags: [auto_patching, always]
+
+- name: Configure auto-patching (Debian family)
+  ansible.builtin.include_tasks: debian.yaml
+  when: ansible_facts['os_family'] == 'Debian'
+  tags: [auto_patching]
+
+- name: Configure auto-patching (RedHat family)
+  ansible.builtin.include_tasks: redhat.yaml
+  when: ansible_facts['os_family'] == 'RedHat'
+  tags: [auto_patching]

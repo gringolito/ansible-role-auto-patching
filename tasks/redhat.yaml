@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: MIT-0
+---
+# RHEL-family auto-patching via dnf-automatic.
+
+- name: Install dnf-automatic
+  ansible.builtin.dnf:
+    name: dnf-automatic
+    state: present
+  tags: [auto_patching]
+
+- name: Set-up dnf-automatic
+  ansible.builtin.template:
+    src: redhat/automatic.conf.j2
+    dest: /etc/dnf/automatic.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart dnf-automatic timer
+  tags: [auto_patching]
+
+- name: Ensure dnf-automatic.timer drop-in directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/system/dnf-automatic.timer.d
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  tags: [auto_patching]
+
+- name: Set-up dnf-automatic.timer schedule override
+  ansible.builtin.template:
+    src: redhat/dnf-automatic-timer-override.conf.j2
+    dest: /etc/systemd/system/dnf-automatic.timer.d/auto-patching.conf
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Reload systemd and restart dnf-automatic timer
+  tags: [auto_patching]
+
+- name: Ensure dnf-automatic.timer is unmasked, enabled, and started
+  ansible.builtin.systemd:
+    name: dnf-automatic.timer
+    masked: false
+    enabled: true
+    state: started
+    daemon_reload: true
+  tags: [auto_patching]
