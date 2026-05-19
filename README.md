@@ -50,7 +50,7 @@ per host, group, or play.
 | `patch_remove_unused_dependencies` | `false` | Remove unused dependencies after a successful upgrade. |
 | `patch_download_upgradeable_packages` | `false` | Debian family only. When `true`, sets `APT::Periodic::Download-Upgradeable-Packages "1"` so the daily timer pre-fetches packages before the install run. |
 | `patch_remove_unused_kernels` | `true` | Debian family only. Maps to `Unattended-Upgrade::Remove-Unused-Kernel-Packages`. Set `false` to keep older kernels installed. |
-| `patch_extra_allowed_origins` | `[]` | Debian family only. Extra entries appended to `Unattended-Upgrade::Allowed-Origins`. Same format as the built-in entries, e.g. `"origin=Docker"` or `"site=download.docker.com"`. |
+| `patch_extra_allowed_origins` | `[]` | Debian family only. Extra entries appended to `Unattended-Upgrade::Origins-Pattern`. Uses the same format as the built-in entries, e.g. `"origin=Docker"` or `"origin=Proxmox"`. |
 | `patch_schedule_time` | `"03:00"` | Local time (HH:MM, 24h) when the patching run fires. |
 | `patch_schedule_weekdays` | `""` | Optional systemd weekday filter. `""` = every day. Examples: `"Mon..Fri"`, `"Sun"`, `"Mon,Thu"`. |
 | `patch_schedule_randomized_delay_sec` | `1800` | Splay (seconds) via systemd `RandomizedDelaySec`. The only splay knob — apt's `RandomSleep` and dnf-automatic's `random_sleep` are pinned to 0 so splay isn't double-applied. |
