@@ -4,7 +4,7 @@
 {% set dist = ansible_facts['distribution'] | default('Debian') %}
 {% set sec_origins = patch_security_origins[dist] | default(patch_security_origins['Debian']) %}
 {% set extra_origins = (patch_extra_origins[dist] | default([])) if patch_update_scope == 'all' else [] %}
-Unattended-Upgrade::Allowed-Origins {
+Unattended-Upgrade::Origins-Pattern {
 {% for origin in sec_origins %}
     "{{ origin }}";
 {% endfor %}
