@@ -8,9 +8,9 @@
 # the codename in Jinja — let unattended-upgrades resolve it on the host.
 patch_security_origins:
   Ubuntu:
-    - "${distro_id}:${distro_codename}-security"
-    - "${distro_id}ESMApps:${distro_codename}-apps-security"
-    - "${distro_id}ESM:${distro_codename}-infra-security"
+    - "origin=${distro_id},codename=${distro_codename}-security"
+    - "origin=${distro_id}ESMApps,codename=${distro_codename}-apps-security"
+    - "origin=${distro_id}ESM,codename=${distro_codename}-infra-security"
   Debian:
     - "origin=Debian,codename=${distro_codename},label=Debian-Security"
     - "origin=Debian,codename=${distro_codename}-security,label=Debian-Security"
@@ -19,20 +19,20 @@ patch_security_origins:
     - "origin=Raspberry Pi Foundation,codename=${distro_codename},label=Raspberry Pi Foundation"
   # Armbian inherits Ubuntu apt sources, so reuse Ubuntu's pattern set.
   Armbian:
-    - "${distro_id}:${distro_codename}-security"
-    - "Ubuntu:${distro_codename}-security"
-    - "UbuntuESMApps:${distro_codename}-apps-security"
-    - "UbuntuESM:${distro_codename}-infra-security"
+    - "origin=${distro_id},codename=${distro_codename}-security"
+    - "origin=Ubuntu,codename=${distro_codename}-security"
+    - "origin=UbuntuESMApps,codename=${distro_codename}-apps-security"
+    - "origin=UbuntuESM,codename=${distro_codename}-infra-security"
 
 # Extra (non-security) origins added when patch_update_scope == 'all'.
 patch_extra_origins:
   Ubuntu:
-    - "${distro_id}:${distro_codename}-updates"
+    - "origin=${distro_id},codename=${distro_codename}-updates"
   Debian:
     - "origin=Debian,codename=${distro_codename},label=Debian"
     - "origin=Debian,codename=${distro_codename}-updates"
   Raspbian:
     - "origin=Raspbian,codename=${distro_codename}-updates,label=Raspbian"
   Armbian:
-    - "${distro_id}:${distro_codename}-updates"
-    - "Ubuntu:${distro_codename}-updates"
+    - "origin=${distro_id},codename=${distro_codename}-updates"
+    - "origin=Ubuntu,codename=${distro_codename}-updates"
